@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api, type Handoff, type HandoffStatus } from "../api";
 
+const CHANNEL_NAMES = { chat: "网页聊天", email: "电邮", telegram: "Telegram" };
+
 const FILTERS: { id: HandoffStatus | "all"; label: string }[] = [
   { id: "all", label: "全部" },
   { id: "processing", label: "待处理" },
@@ -70,7 +72,7 @@ function Detail({ code, onChanged }: { code: string; onChanged: () => void }) {
         <dt>原因</dt><dd>{ticket.reason_name}</dd>
         <dt>顾客</dt><dd>{ticket.customer_name ?? "（没有留名字）"}</dd>
         <dt>联系方式</dt><dd>{ticket.contact}</dd>
-        <dt>来自</dt><dd>{ticket.channel === "email" ? "电邮" : "网页聊天"}，{ticket.created_at_local}</dd>
+        <dt>来自</dt><dd>{CHANNEL_NAMES[ticket.channel]}，{ticket.created_at_local}</dd>
         {ticket.booking_code && (<><dt>相关预约</dt><dd>{ticket.booking_code}</dd></>)}
         {ticket.assigned_to && (<><dt>接手同事</dt><dd>{ticket.assigned_to}</dd></>)}
       </dl>
@@ -157,7 +159,7 @@ export default function HandoffPanel({ refreshKey }: { refreshKey: number }) {
                 </span>
                 <span className="ticket-who">{t.customer_name ?? t.contact}</span>
                 <span className="ticket-summary">{t.summary}</span>
-                <span className="ticket-meta">{t.ticket_code}，{t.channel === "email" ? "电邮" : "聊天"}，{t.created_at_local}</span>
+                <span className="ticket-meta">{t.ticket_code}，{CHANNEL_NAMES[t.channel]}，{t.created_at_local}</span>
               </button>
             </li>
           ))}

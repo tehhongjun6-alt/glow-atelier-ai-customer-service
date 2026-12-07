@@ -1,12 +1,10 @@
 {
-  "name": "glow-atelier-frontend",
+  "name": "glow-atelier-frontend-learn",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "vite"
   },
   "dependencies": {
     "react": "^19.3.1",

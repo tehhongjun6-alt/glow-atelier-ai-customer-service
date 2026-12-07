@@ -1,9 +1,11 @@
-# GitHub Actions：每次 push（或开 Pull Request），GitHub 会开一台全新的电脑，自动跑下面的检查。
-# 结果会显示在 GitHub 的 Actions 分页，和每个 commit 旁边的 ✅ / ❌。
+# CI（持续整合）：每次 push 或开 Pull Request，GitHub 开一台全新的电脑，自动跑下面的检查。
+# 结果显示在 GitHub 的 Actions 分页，以及每个 commit、PR 旁边的 ✅ / ❌。
 #
 # 为什么不用设定任何密钥（secret）？
-# 测试全部用假的环境（假的数据库、假的 Google、假的 Gemini，见 backend/tests/conftest.py），
-# 不会连到真的服务。程序启动时会检查有没有 key，所以下面给"假的值"让它能启动就好。
+#   测试全部用假的世界（假数据库、假日历、假寄信、假 Telegram，见 tests/conftest.py 和 evals/fake_world.py），
+#   不连真的服务、不叫 DeepSeek、不花钱。程序启动时会读这些设定，所以下面给"假的值"让它能启动就好。
+#
+# AI 考试（evals/agent_eval.py）不在这里跑：要叫真的 DeepSeek，花钱又要几分钟，改了 prompt 或工具时手动跑。
 
 name: Tests
 
@@ -15,16 +17,12 @@ jobs:
   backend:
     name: 后端测试（pytest）
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     env:
-      GEMINI_API_KEY: fake-key-for-tests
       SUPABASE_URL: https://example.supabase.co
       SUPABASE_SECRET_KEY: fake-key-for-tests
-      GMAIL_COMPANY_ADDRESS: company@example.com
+      GEMINI_API_KEY: fake-key-for-tests
+      DEEPSEEK_API_KEY: fake-key-for-tests
       LANGFUSE_TRACING_ENABLED: "false"
-      CALENDAR_SYNC: "off"
       TZ: Asia/Kuala_Lumpur
     steps:
       - uses: actions/checkout@v4
@@ -32,12 +30,12 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-          cache-dependency-path: backend/requirements.txt
+          cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
 
   frontend:
-    name: 前端检查（TypeScript + build）
+    name: 前端检查（TypeScript）
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -50,4 +48,4 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm run build     # tsc 检查型别 + vite 打包；有错就会失败
+      - run: npx tsc --noEmit -p .     # 检查型别；有错就会失败

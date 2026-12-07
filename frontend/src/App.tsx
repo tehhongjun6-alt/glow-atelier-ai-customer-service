@@ -5,9 +5,10 @@ import KnowledgePanel from "./components/KnowledgePanel";
 import BookingsPanel from "./components/BookingsPanel";
 import HandoffPanel from "./components/HandoffPanel";
 import EmailPanel from "./components/EmailPanel";
+import TelegramPanel from "./components/TelegramPanel";
 import LoginPanel from "./components/LoginPanel";
 
-type Tab = "knowledge" | "bookings" | "handoffs" | "email";
+type Tab = "knowledge" | "bookings" | "handoffs" | "email" | "telegram";
 
 // staffOnly：有顾客资料，要员工登录才看得到（后端也会检查，前端只是先挡一下画面）
 const TABS: { id: Tab; label: string; staffOnly?: boolean }[] = [
@@ -15,6 +16,7 @@ const TABS: { id: Tab; label: string; staffOnly?: boolean }[] = [
   { id: "bookings", label: "预约日历", staffOnly: true },
   { id: "handoffs", label: "转人工后台", staffOnly: true },
   { id: "email", label: "邮箱", staffOnly: true },
+  { id: "telegram", label: "Telegram", staffOnly: true },
 ];
 
 export default function App() {
@@ -95,6 +97,7 @@ export default function App() {
             {staff && tab === "bookings" && <BookingsPanel refreshKey={refreshKey} />}
             {staff && tab === "handoffs" && <HandoffPanel refreshKey={refreshKey} />}
             {staff && tab === "email" && <EmailPanel />}
+            {staff && tab === "telegram" && <TelegramPanel />}
           </div>
         </section>
       </main>
