@@ -1,6 +1,6 @@
 // 和后端 FastAPI（backend/api.py）沟通的函数
 
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8010";
+const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8020";
 
 export type TraceStep = { tool: string; args: Record<string, unknown>; results: string[] };
 
@@ -37,7 +37,7 @@ export type Handoff = {
   status_name: string;
   reason: string;
   reason_name: string;
-  channel: "chat" | "email";
+  channel: "chat" | "email" | "telegram";
   customer_name: string | null;
   contact: string;
   summary: string;
@@ -53,6 +53,16 @@ export type EmailStatus = {
   running: boolean;
   address: string | null;
   interval_seconds: number;
+  last_check: string | null;
+  last_error: string | null;
+};
+
+export type TelegramStatus = {
+  running: boolean;
+  configured: boolean;
+  username: string | null;
+  chats: number;
+  handled: number;
   last_check: string | null;
   last_error: string | null;
 };
@@ -166,4 +176,7 @@ export const api = {
   emailStatus: () => request<EmailStatus>("/api/email/status"),
   emailStart: () => request<EmailStatus>("/api/email/start", { method: "POST" }),
   emailStop: () => request<EmailStatus>("/api/email/stop", { method: "POST" }),
+  telegramStatus: () => request<TelegramStatus>("/api/telegram/status"),
+  telegramStart: () => request<TelegramStatus>("/api/telegram/start", { method: "POST" }),
+  telegramStop: () => request<TelegramStatus>("/api/telegram/stop", { method: "POST" }),
 };

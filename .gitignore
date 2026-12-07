@@ -1,32 +1,14 @@
-# ---------- 密钥（绝对不能上传）----------
+# 密钥：绝对不能上传
 .env
-**/.env
-backend/secrets/
 secrets/
 
-# ---------- Python ----------
-.venv/
+# 自动产生的东西
 __pycache__/
 *.pyc
-.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.log
 
-# ---------- 前端 ----------
-node_modules/
-dist/
-*.tsbuildinfo
-
-# ---------- 程序产生的档案（重跑就会再产生）----------
-output/
-backend/evals/cache/
-evals/cache/
-
-# ---------- 编辑器／系统 ----------
-.vscode/
-.claude/
-.DS_Store
-Thumbs.db
-
-# ---------- 旧的参考答案（第 2 步搬走的旧代码，已被现在的版本取代）----------
-
-# ---------- 日志（可能含顾客资料，不能上传）----------
-logs/
+# 评估的原始记录（很大，每次跑都会变）；.md 报告留着当成绩单
+evals/report_agent*.json
+evals/report_agent_only.md

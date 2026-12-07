@@ -1,0 +1,14 @@
+# 后端要用的套件（CI 会照这个清单安装）
+openai              # DeepSeek 用 OpenAI 兼容格式
+google-genai        # 只用来做 embedding（知识库搜索）
+supabase
+python-dotenv
+google-api-python-client
+google-auth-oauthlib
+tzdata
+fastapi
+uvicorn[standard]
+langfuse
+
+# 测试用
+pytest
