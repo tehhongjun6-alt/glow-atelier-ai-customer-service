@@ -1,5 +1,5 @@
 {
-  "_说明": "第二批检索评估题（难题版）。出题时没有先跑系统，只根据知识库内容和顾客会怎么问来写。difficulty：medium／hard／very_hard。need_all=true 表示 expected 里的每一块都要进前 5 名才算答完整（Full@5）；其他题找到任何一块就算对（Hit@K）。expected 为空 = 资料里没有答案（大多是'很像但没有'的题）。holdout 的题不能拿来调整系统。",
+  "_说明": "检索评估题（难题版）。出题时没有先跑系统，只根据知识库内容和顾客会怎么问来写。difficulty：medium／hard／very_hard。need_all=true 表示 expected 里的每一块都要进前 5 名才算答完整（Full@5）；其他题找到任何一块就算对（Hit@K）。expected 为空 = 资料里没有答案（大多是'很像但没有'的题）。holdout 的题不能拿来调整系统。",
   "questions": [
     {"id": "d21", "split": "dev", "difficulty": "hard", "type": "用字不同", "question": "上次在别家挤粉刺挤到流血，这次想找温和一点、不用手挤的清洁", "expected": ["Aqua Peel 小气泡清洁护理（Aqua Peel Facial）"]},
     {"id": "d22", "split": "dev", "difficulty": "very_hard", "type": "有条件", "question": "我怀孕 20 周，想先 book 雾眉等生完再做，现在可以付订金吗？", "expected": ["怀孕可以做哪些护理？", "半永久雾眉（Ombre Powder Brows）", "订金（Deposit）"]},
