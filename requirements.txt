@@ -1,6 +1,11 @@
 # 后端要用的套件（CI 会照这个清单安装）
-openai              # DeepSeek 用 OpenAI 兼容格式
-google-genai        # 只用来做 embedding（知识库搜索）
+# Backend packages (CI installs from this list)
+# DeepSeek 用 OpenAI 兼容格式
+# DeepSeek uses the OpenAI-compatible format
+openai
+# 只用来做 embedding（知识库搜索）
+# Used only for embeddings (knowledge base search)
+google-genai
 supabase
 python-dotenv
 google-api-python-client
@@ -11,4 +16,5 @@ uvicorn[standard]
 langfuse
 
 # 测试用
+# For tests
 pytest

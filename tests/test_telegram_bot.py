@@ -1,4 +1,6 @@
-"""客服机器人（telegram_bot.py）：假的 AI、假的 Telegram，只测处理规则"""
+"""客服机器人（telegram_bot.py）：假的 AI、假的 Telegram，只测处理规则
+Support bot (telegram_bot.py): fake AI, fake Telegram, only the handling rules are tested
+"""
 
 import pytest
 
@@ -42,7 +44,9 @@ def test_start_shows_welcome(bot):
 def test_same_person_keeps_one_conversation(bot):
     bot.handle_update(update(1, 111, "你好"))
     assert bot.handle_update(update(2, 111, "价格"))[1] == "agent1:价格"
-    assert bot.handle_update(update(3, 222, "你好"))[1] == "agent2:你好"   # 另一个人 → 另一个对话
+    # 另一个人 → 另一个对话
+    # Another person → another conversation
+    assert bot.handle_update(update(3, 222, "你好"))[1] == "agent2:你好"
 
 
 def test_reset_starts_new_conversation(bot):
@@ -74,8 +78,12 @@ def test_run_once_moves_offset_and_splits_long_answer(bot, monkeypatch):
     monkeypatch.setattr(FakeAgent, "chat", lambda self, text: {"answer": "好" * 9000})
     monkeypatch.setattr(tb, "get_updates", lambda offset, timeout=25: [update(50, 555, "长")])
     assert bot.run_once() == 1
-    assert bot.offset == 51   # 下次不会再拿到同一则
-    assert sum(1 for method, _ in bot.sent if method == "sendMessage") == 3   # 9000 字切成 3 则
+    # 下次不会再拿到同一则
+    # The same message is not fetched again next time
+    assert bot.offset == 51
+    # 9000 字切成 3 则
+    # 9000 characters are split into 3 messages
+    assert sum(1 for method, _ in bot.sent if method == "sendMessage") == 3
 
 
 def test_cannot_start_without_token(bot):

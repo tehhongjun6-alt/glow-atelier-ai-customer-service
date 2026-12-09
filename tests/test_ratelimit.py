@@ -1,4 +1,6 @@
-"""使用次数限制（ratelimit.py）：用假时钟，不用真的等一分钟"""
+"""使用次数限制（ratelimit.py）：用假时钟，不用真的等一分钟
+Rate limits (ratelimit.py): a fake clock, so no real minute of waiting
+"""
 
 from datetime import datetime
 
@@ -31,7 +33,9 @@ def test_allowed_again_after_a_minute():
     for _ in range(8):
         limiter.check("A")
     clock[0] += 59.5
-    assert "请等 1 秒" in limiter.check("A")   # 无条件进位，不会说"等 0 秒"
+    # 无条件进位，不会说"等 0 秒"
+    # Always rounded up, never "wait 0 seconds"
+    assert "请等 1 秒" in limiter.check("A")
     clock[0] += 1
     assert limiter.check("A") is None
 
@@ -41,7 +45,9 @@ def test_daily_limit_per_ip_and_reset_next_day():
     for _ in range(3):
         assert limiter.check("A") is None
     assert "每人每日上限" in limiter.check("A")
-    clock[0] += 24 * 3600   # 过了午夜
+    # 过了午夜
+    # Past midnight
+    clock[0] += 24 * 3600
     assert limiter.check("A") is None
 
 
@@ -55,6 +61,10 @@ def test_global_daily_limit_counts_everyone():
 def test_blocked_message_is_not_counted():
     limiter, clock = make(per_minute=1, per_day=2)
     limiter.check("A")
-    limiter.check("A")                    # 被每分钟限制挡下，不算进"今天"
+    # 被每分钟限制挡下，不算进"今天"
+    # Blocked by the per-minute limit, so not counted for today
+    limiter.check("A")
     clock[0] += 61
-    assert limiter.check("A") is None     # 今天才第 2 则
+    # 今天才第 2 则
+    # Only the 2nd message today
+    assert limiter.check("A") is None

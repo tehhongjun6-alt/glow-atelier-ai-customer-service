@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api, auth, type Staff } from "../api";
 
 // 员工登录：预约日历、转人工后台、邮箱这三个分页要登录才看得到
+// Staff login: the booking calendar, handoff desk and email tabs are only visible after login
 export default function LoginPanel({ onLogin }: { onLogin: (staff: Staff) => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

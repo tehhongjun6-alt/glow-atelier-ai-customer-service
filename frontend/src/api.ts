@@ -1,4 +1,5 @@
-// 和后端 FastAPI（backend/api.py）沟通的函数
+// 和后端 FastAPI（api.py）沟通的函数
+// Functions that talk to the FastAPI backend (api.py)
 
 const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8020";
 
@@ -68,6 +69,7 @@ export type TelegramStatus = {
 };
 
 // 后端有回应、但拒绝了请求（例如 429 使用次数超过上限）。和"连不上后端"分开处理。
+// The backend answered but refused the request (e.g. 429 over the usage limit). Handled apart from "cannot reach the backend".
 export class ApiError extends Error {
   constructor(message: string, public status: number) {
     super(message);
@@ -76,8 +78,9 @@ export class ApiError extends Error {
 
 export type Staff = { email: string; name: string; role: string };
 
-// ---------- 员工登录 ----------
+// ---------- 员工登录 / staff login ----------
 // token 存在 sessionStorage：关掉分页就要重新登录（比 localStorage 安全一点）
+// The token is kept in sessionStorage: closing the tab means logging in again (a bit safer than localStorage)
 const TOKEN_KEY = "glow-staff-token";
 let onUnauthorized: () => void = () => {};
 
@@ -86,6 +89,7 @@ export const auth = {
   save: (token: string) => sessionStorage.setItem(TOKEN_KEY, token),
   clear: () => sessionStorage.removeItem(TOKEN_KEY),
   // token 过期或无效（后端回 401）时要做什么：App 会设成"回到登录画面"
+  // What to do when the token is expired or invalid (backend returns 401): App sets it to "back to the login screen"
   onUnauthorized: (handler: () => void) => { onUnauthorized = handler; },
 };
 
@@ -107,8 +111,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-// ---------- 逐字显示（Streaming） ----------
+// ---------- 逐字显示（Streaming） / streaming ----------
 // 后端用 SSE 一段一段送过来，每段是一行 "data: {...}"，段和段之间空一行。
+// The backend sends SSE piece by piece; each piece is one "data: {...}" line, with a blank line between pieces.
 export type StreamEvent =
   | { type: "start"; session_id: string }
   | { type: "delta"; text: string }
@@ -116,7 +121,9 @@ export type StreamEvent =
   | ({ type: "done" } & ChatResponse)
   | { type: "error"; message: string };
 
-const STREAM_TIMEOUT_MS = 90_000; // 后端 60 秒没进度会自己回错误；这是最后的保险（例如后端整个卡住）
+// 后端 60 秒没进度会自己回错误；这是最后的保险（例如后端整个卡住）
+// The backend returns an error itself after 60 seconds without progress; this is the last safety net (e.g. the backend freezes)
+const STREAM_TIMEOUT_MS = 90_000;
 
 async function chatStream(message: string, session_id: string | null, onEvent: (e: StreamEvent) => void) {
   const controller = new AbortController();

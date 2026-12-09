@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { api, type EmailStatus } from "../api";
 
 // 「邮箱」分页：Gmail 自动回复的开关（预设关闭）
+// The "Email" tab: the switch for Gmail auto-replies (off by default)
 export default function EmailPanel() {
   const [status, setStatus] = useState<EmailStatus | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
   // 打开这个分页时，每 10 秒更新一次"上次检查"时间
+  // While this tab is open, refresh the "last check" time every 10 seconds
   useEffect(() => {
     const load = () =>
       api.emailStatus().then((s) => { setStatus(s); setError(""); }).catch((e) => setError((e as Error).message));

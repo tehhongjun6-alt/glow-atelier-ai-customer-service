@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { api, type TelegramStatus } from "../api";
 
 // 「Telegram」分页：Telegram 客服机器人的开关（预设关闭）。样式沿用「邮箱」分页。
+// The "Telegram" tab: the switch for the Telegram support bot (off by default). It reuses the "Email" tab's styles.
 export default function TelegramPanel() {
   const [status, setStatus] = useState<TelegramStatus | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
   // 打开这个分页时，每 10 秒更新一次状态
+  // While this tab is open, refresh the status every 10 seconds
   useEffect(() => {
     const load = () =>
       api.telegramStatus().then((s) => { setStatus(s); setError(""); }).catch((e) => setError((e as Error).message));

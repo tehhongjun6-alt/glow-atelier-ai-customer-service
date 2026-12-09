@@ -1,11 +1,17 @@
 # CI（持续整合）：每次 push 或开 Pull Request，GitHub 开一台全新的电脑，自动跑下面的检查。
+# CI (continuous integration): on every push or pull request, GitHub starts a fresh machine and runs the checks below.
 # 结果显示在 GitHub 的 Actions 分页，以及每个 commit、PR 旁边的 ✅ / ❌。
+# Results show in GitHub's Actions tab and as ✅ / ❌ next to each commit and PR.
 #
 # 为什么不用设定任何密钥（secret）？
+# Why are no secrets needed?
 #   测试全部用假的世界（假数据库、假日历、假寄信、假 Telegram，见 tests/conftest.py 和 evals/fake_world.py），
+#   All tests use a fake world (fake database, calendar, email and Telegram; see tests/conftest.py and evals/fake_world.py),
 #   不连真的服务、不叫 DeepSeek、不花钱。程序启动时会读这些设定，所以下面给"假的值"让它能启动就好。
+#   so no real services, no DeepSeek, no cost. The program reads these settings at start-up, so fake values below are enough.
 #
 # AI 考试（evals/agent_eval.py）不在这里跑：要叫真的 DeepSeek，花钱又要几分钟，改了 prompt 或工具时手动跑。
+# The AI exam (evals/agent_eval.py) does not run here: it calls the real DeepSeek, costs money and takes minutes; run it by hand after changing prompts or tools.
 
 name: Tests
 
@@ -48,4 +54,6 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npx tsc --noEmit -p .     # 检查型别；有错就会失败
+      # 检查型别；有错就会失败
+      # Type check; fails on any error
+      - run: npx tsc --noEmit -p .

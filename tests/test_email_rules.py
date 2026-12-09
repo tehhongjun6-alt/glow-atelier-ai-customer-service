@@ -1,4 +1,6 @@
-"""电邮渠道的规则（email_worker.py、integrations/gmail.py）：哪些信不回、引用的旧信要去掉"""
+"""电邮渠道的规则（email_worker.py、integrations/gmail.py）：哪些信不回、引用的旧信要去掉
+Email channel rules (email_worker.py, integrations/gmail.py): which mail gets no reply, and removing quoted old mail
+"""
 
 import email_worker
 from integrations import gmail
