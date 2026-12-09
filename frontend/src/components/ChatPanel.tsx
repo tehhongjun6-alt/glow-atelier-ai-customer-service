@@ -37,7 +37,9 @@ function describeArgs(step: TraceStep) {
 }
 
 // 从答案最后一行"（参考：A、B（英文名））"取出 AI 真正引用的资料标题。
+// Take the titles the AI actually cited from the answer's last line "（参考：A、B（English name））".
 // 标题里本身可能有括号和顿号，所以只在括号外面的"、"切开。
+// Titles may contain brackets and "、" themselves, so split only on "、" outside brackets.
 function citedTitles(answer: string): string[] {
   const match = answer.match(/（参考：(.*)）\s*$/s);
   if (!match) return [];
@@ -57,6 +59,7 @@ function citedTitles(answer: string): string[] {
 }
 
 // 回答里不显示最后那行"（参考：……）"：上面的资料格子已经列出来了
+// The final "（参考：……）" line is hidden in the answer: the source boxes above already list it
 function stripCitation(answer: string): string {
   const i = answer.lastIndexOf("（参考：");
   if (i === -1 || !answer.trimEnd().endsWith("）")) return answer;
@@ -64,6 +67,7 @@ function stripCitation(answer: string): string {
 }
 
 // AI 写的标题有时会省略括号里的英文，所以"开头一样"也算同一块
+// The AI sometimes drops the English in brackets, so a title with the same beginning counts as the same chunk
 const sameTitle = (a: string, b: string) => a === b || a.startsWith(b) || b.startsWith(a);
 
 function Sources({ results, cited, onCite }: { results: string[]; cited: string[]; onCite: (title: string) => void }) {
@@ -130,6 +134,7 @@ export default function ChatPanel({
     if (!message || busy) return;
     setDraft("");
     // 先放一个空的 AI 回答，之后收到文字就一段一段接上去（逐字显示）
+    // Add an empty AI answer first, then append text piece by piece as it arrives (streaming)
     setMessages((m) => [...m, { role: "customer", text: message }, { role: "ai", text: "", trace: [] }]);
     setBusy(true);
     const updateAi = (change: (ai: AiMessage) => Message) =>
@@ -145,6 +150,7 @@ export default function ChatPanel({
         updateAi((ai) => ({ ...ai, text: ai.text + e.text }));
       } else if (e.type === "tool") {
         // 用工具之前 AI 可能先说了一句"我帮您查一下"，最后的答案会重新写，所以先清掉
+        // Before using a tool the AI may say "let me check"; the final answer is written again, so clear it
         updateAi((ai) => ({ ...ai, text: "", trace: [...ai.trace, e.step] }));
       } else if (e.type === "done") {
         updateAi((ai) => ({ ...ai, text: e.answer, trace: e.trace, tokens: e.tokens }));
@@ -158,7 +164,9 @@ export default function ChatPanel({
     } catch (err) {
       const text =
         err instanceof ApiError
-          ? err.message // 后端说明的原因，例如"讯息发得太快了，请等 30 秒再试"
+          // 后端说明的原因，例如"讯息发得太快了，请等 30 秒再试"
+          // The reason given by the backend, e.g. "讯息发得太快了，请等 30 秒再试"
+          ? err.message
           : `没有连上后端：${(err as Error).message}。请确认 backend 的 API 正在运行。`;
       setMessages((m) => [...m.filter((x, i) => !(i === m.length - 1 && x.role === "ai" && !x.text)), { role: "error", text }]);
     } finally {

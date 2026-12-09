@@ -11,6 +11,7 @@ import LoginPanel from "./components/LoginPanel";
 type Tab = "knowledge" | "bookings" | "handoffs" | "email" | "telegram";
 
 // staffOnly：有顾客资料，要员工登录才看得到（后端也会检查，前端只是先挡一下画面）
+// staffOnly: contains customer data, visible only after staff login (the backend checks too; the frontend just hides the screen)
 const TABS: { id: Tab; label: string; staffOnly?: boolean }[] = [
   { id: "knowledge", label: "知识库" },
   { id: "bookings", label: "预约日历", staffOnly: true },
@@ -26,8 +27,11 @@ export default function App() {
   const [staff, setStaff] = useState<Staff | null>(null);
 
   // 打开网页时：之前登录过（token 还在）→ 问后端这个 token 还有没有效
+  // On page load: if logged in before (token still there) → ask the backend whether it is still valid
   useEffect(() => {
-    auth.onUnauthorized(() => setStaff(null));   // 之后任何请求回 401（过期）→ 回到登录画面
+    // 之后任何请求回 401（过期）→ 回到登录画面
+    // Any later request returning 401 (expired) → back to the login screen
+    auth.onUnauthorized(() => setStaff(null));
     if (auth.token()) api.me().then((r) => setStaff(r.staff)).catch(() => setStaff(null));
   }, []);
 
@@ -37,12 +41,14 @@ export default function App() {
   }
 
   // 点了 AI 回答下面的资料名称 → 切到知识库，跳到那一段
+  // Clicking a source name under an AI answer → switch to the knowledge base and jump to that section
   function showSource(title: string) {
     setTab("knowledge");
     setCited({ title, nonce: Date.now() });
   }
 
   // AI 订了预约或开了工单 → 右边的面板重新载入；顺便切过去让人看到变化
+  // The AI made a booking or opened a ticket → reload the right-hand panel and switch to it so the change is visible
   function onToolsUsed(tools: string[]) {
     if (tools.some((t) => t === "confirm_action" || t === "request_human_handoff")) {
       setRefreshKey((k) => k + 1);

@@ -5,6 +5,7 @@ const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四
 const DAYS_SHOWN = 14;
 
 // Google Calendar 的嵌入网址（日历要在 Google 设成"公开"，别人才看得到）
+// The Google Calendar embed URL (the calendar must be set to public in Google for others to see it)
 function embedUrl(calendarId: string) {
   const params = new URLSearchParams({
     src: calendarId,
@@ -37,7 +38,9 @@ export default function BookingsPanel({ refreshKey }: { refreshKey: number }) {
       .then((r) => {
         setBookings(r.bookings);
         setCalendarId(r.google_calendar_id);
-        setFrameKey((k) => k + 1);   // Google 日历也重新载入
+        // Google 日历也重新载入
+        // Reload the Google Calendar too
+        setFrameKey((k) => k + 1);
       })
       .catch((e) => setError((e as Error).message));
   }

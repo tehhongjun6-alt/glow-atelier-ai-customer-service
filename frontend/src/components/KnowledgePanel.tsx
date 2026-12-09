@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { api, type Chunk } from "../api";
 
 // 把标题的文字变成 id，例如 "半永久雾眉（Ombre Powder Brows）" → "kb-半永久雾眉（Ombre Powder Brows）"
+// Turn a heading into an id, e.g. "半永久雾眉（Ombre Powder Brows）" → "kb-半永久雾眉（Ombre Powder Brows）"
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
@@ -44,6 +45,7 @@ export default function KnowledgePanel({ cited }: { cited: { title: string; nonc
   const lines = markdown ? markdown.trimEnd().split("\n").length : 0;
 
   // 跳到某一段，并标亮"这一段"（从 ## 标题到下一个标题之前）
+  // Jump to a section and highlight it (from its ## heading to just before the next heading)
   function jumpTo(title: string, highlight: boolean) {
     const doc = docRef.current;
     const heading = doc?.querySelector<HTMLElement>(`[id="${CSS.escape(idFor(title))}"]`);

@@ -1,10 +1,14 @@
-"""工单通知机器人（integrations/telegram.py + handoffs.notify_staff）"""
+"""工单通知机器人（integrations/telegram.py + handoffs.notify_staff）
+Ticket notice bot (integrations/telegram.py + handoffs.notify_staff)
+"""
 
 from handoff import handoffs
 from integrations import telegram
 
 # 先把"真的 send"存起来：其他测试的假世界（FakeWorld.install）会把 telegram.send 换成假的，
+# Keep the real send first: other tests' fake world (FakeWorld.install) replaces telegram.send with a fake
 # 而且换了不会换回来；测试是在所有测试档 import 完之后才开始跑，所以这里拿到的一定是真的
+# and never puts it back; tests only start after every test file is imported, so this is always the real one
 REAL_SEND = telegram.send
 
 

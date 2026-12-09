@@ -1,8 +1,10 @@
 # 密钥：绝对不能上传
+# Secrets: never upload
 .env
 secrets/
 
 # 自动产生的东西
+# Generated files
 __pycache__/
 *.pyc
 frontend/node_modules/
@@ -10,5 +12,6 @@ frontend/dist/
 *.log
 
 # 评估的原始记录（很大，每次跑都会变）；.md 报告留着当成绩单
+# Raw evaluation records (large, change every run); the .md reports are kept as report cards
 evals/report_agent*.json
 evals/report_agent_only.md
