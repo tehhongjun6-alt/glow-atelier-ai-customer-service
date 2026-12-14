@@ -121,6 +121,13 @@ flowchart LR
   再用 **RRF（Reciprocal Rank Fusion）** 把两份排名合并。
 - Agent 拿最相关的 5 块来回答，并标出引用的段落。
 
+### 数据库——Supabase
+
+所有资料存在三张 Postgres 表：`documents`（资料手册的每一块和它的向量）、
+`bookings`（预约）和 `handoffs`（转人工工单）。每张表都开了行级安全（RLS）、不开放给前端，只有后端能读写。
+
+<img src="docs/screenshots/supabase-database.png" width="80%" alt="Supabase 表格编辑器：documents 表里的资料块和向量">
+
 ### 护栏
 
 - **两步确认**：每个预约改动都要确认；取消和改期还要 6 位数的**电邮验证码**（10 分钟有效，最多试 5 次）。
