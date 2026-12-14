@@ -121,6 +121,13 @@ runs it only after the customer types 「确认」 in a **later** message. A sta
   and the two rankings are merged with **Reciprocal Rank Fusion**.
 - The agent gets the top 5 chunks and cites the sections it used.
 
+### Database — Supabase
+
+Everything lives in three Postgres tables: `documents` (the handbook chunks and their vectors),
+`bookings` and `handoffs`. Row-level security is on with no public policies, so only the backend can read or write them.
+
+<img src="docs/screenshots/supabase-database.png" width="80%" alt="Supabase table editor showing the documents table with handbook chunks and embeddings">
+
 ### Guardrails
 
 - **Two-step confirmation** for every booking change, plus a 6-digit **email code** (10 minutes, 5 tries) for cancel and reschedule.
