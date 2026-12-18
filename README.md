@@ -66,6 +66,18 @@ The confirmed booking appears in the store's Google Calendar, and the customer r
   <img src="docs/screenshots/confirmation-email.png" width="49%" alt="Booking confirmation email">
 </p>
 
+### Reschedule — 「确认」 + email verification code
+
+Rescheduling and cancelling change a booking that already exists, so besides typing 「确认」 the customer must enter a 6-digit code sent to the booking's email.
+A wrong code tells the customer how many tries are left; only the correct code reschedules the booking and sends a confirmation email.
+
+<img src="docs/screenshots/reschedule-telegram.png" width="80%" alt="Telegram: reschedule request, 「确认」, one wrong code, then rescheduled">
+
+<p>
+  <img src="docs/screenshots/otp-email.png" width="49%" alt="6-digit verification code email">
+  <img src="docs/screenshots/reschedule-email.png" width="49%" alt="Reschedule confirmation email">
+</p>
+
 ### Email auto-reply
 
 A customer emails the company inbox asking which treatments are unsafe during pregnancy. The agent replies in the same thread,
