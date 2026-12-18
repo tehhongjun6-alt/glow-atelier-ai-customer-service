@@ -153,6 +153,9 @@ Everything lives in three Postgres tables: `documents` (the handbook chunks and 
 ### Observability
 
 Every conversation, tool call and token count is traced in **Langfuse**, grouped by session and tagged by channel.
+Each trace shows every model call and tool call as a tree, with the tool arguments, results, time and tokens.
+
+<img src="docs/screenshots/langfuse-trace.png" width="100%" alt="Langfuse trace of a Telegram reschedule: model calls, tool calls, arguments and token counts">
 
 ---
 

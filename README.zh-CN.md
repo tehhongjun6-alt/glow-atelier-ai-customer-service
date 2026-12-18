@@ -153,6 +153,9 @@ flowchart LR
 ### 可观测性
 
 每一段对话、每一次工具调用和 token 用量都记录在 **Langfuse**，按 session 分组、按渠道贴标签。
+每一条记录都把模型调用和工具调用排成一棵树，看得到工具的参数、结果、花的时间和 token。
+
+<img src="docs/screenshots/langfuse-trace.png" width="100%" alt="Langfuse 记录：一次 Telegram 改期的模型调用、工具调用、参数和 token 用量">
 
 ---
 
