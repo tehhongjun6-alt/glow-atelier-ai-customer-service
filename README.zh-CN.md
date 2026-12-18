@@ -66,6 +66,18 @@
   <img src="docs/screenshots/confirmation-email.png" width="49%" alt="预约确认信">
 </p>
 
+### 改期——「确认」+ 电邮验证码
+
+改期和取消动的是已经存在的预约，所以除了打「确认」，还要输入寄到预约登记电邮的 6 位数验证码。
+验证码打错时，系统会告诉顾客还可以试几次；验证码对了才真的改期，并寄出改期确认信。
+
+<img src="docs/screenshots/reschedule-telegram.png" width="80%" alt="Telegram：申请改期、打「确认」、验证码打错一次后改期成功">
+
+<p>
+  <img src="docs/screenshots/otp-email.png" width="49%" alt="6 位数验证码信">
+  <img src="docs/screenshots/reschedule-email.png" width="49%" alt="改期确认信">
+</p>
+
 ### 电邮自动回复
 
 顾客寄信到公司信箱，问怀孕期间哪些护理不能做。Agent 在同一串对话里回信，
