@@ -10,8 +10,8 @@
 #   不连真的服务、不叫 DeepSeek、不花钱。程序启动时会读这些设定，所以下面给"假的值"让它能启动就好。
 #   so no real services, no DeepSeek, no cost. The program reads these settings at start-up, so fake values below are enough.
 #
-# AI 考试（evals/agent_eval.py）不在这里跑：要叫真的 DeepSeek，花钱又要几分钟，改了 prompt 或工具时手动跑。
-# The AI exam (evals/agent_eval.py) does not run here: it calls the real DeepSeek, costs money and takes minutes; run it by hand after changing prompts or tools.
+# AI 考试（evals/agent_run_eval.py）不在这里跑：要叫真的 DeepSeek，花钱又要几分钟，改了 prompt 或工具时手动跑。
+# The AI exam (evals/agent_run_eval.py) does not run here: it calls the real DeepSeek, costs money and takes minutes; run it by hand after changing prompts or tools.
 
 name: Tests
 

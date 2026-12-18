@@ -1,4 +1,4 @@
-# 检索评估报告（题库：questions_hard.json）
+# 检索评估报告（题库：rag_questions_hard.json）
 
 只算资料里有答案的题。Hit@K = 标准答案在前 K 名的比例；MRR = 标准答案名次倒数的平均。
 

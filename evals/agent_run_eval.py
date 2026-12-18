@@ -1,15 +1,15 @@
 """Agent 情境评估：考 AI 的"判断"——该用哪个工具、该不该做、有没有守规矩
 Agent scenario evaluation: tests the AI's judgement — which tool to use, whether to act, whether it follows the rules
 
-和检索评估（run_eval.py）不一样：
-Different from the retrieval evaluation (run_eval.py):
+和检索评估（run_rag.py）不一样：
+Different from the retrieval evaluation (run_rag.py):
     检索评估：只考"找资料"，不叫 AI 回答，不花聊天模型的额度
     Retrieval evaluation: only tests finding information; the AI never answers, so no chat model budget is spent
     情境评估：整个 Agent 真的跑一次（真的 AI + 真的知识库），像顾客一样一句一句聊
     Scenario evaluation: the whole agent really runs (real AI + real knowledge base), chatting line by line like a customer
 
-题目在 agent_scenarios.json，每一题（情境）有：
-Scenarios are in agent_scenarios.json; each one has:
+题目在 agent_questions.json，每一题（情境）有：
+Scenarios are in agent_questions.json; each one has:
     turns  = 顾客依序说的话（{otp} 会换成假寄信收到的验证码，{wrong_otp} 换成一个错的）
     turns  = what the customer says, in order ({otp} becomes the code from the fake email, {wrong_otp} a wrong one)
     checks = 聊完之后用代码检查的项目，不用 AI 当评审（AI 评审自己也会看错）
@@ -69,10 +69,10 @@ Three outcomes:
 
 用法（在项目文件夹里）：
 Usage (in the project folder):
-    .venv/Scripts/python.exe -X utf8 -m evals.agent_eval              全部跑
-    .venv/Scripts/python.exe -X utf8 -m evals.agent_eval              run everything
-    .venv/Scripts/python.exe -X utf8 -m evals.agent_eval --only B2,T1  只跑这几题
-    .venv/Scripts/python.exe -X utf8 -m evals.agent_eval --only B2,T1  run only these scenarios
+    .venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval              全部跑
+    .venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval              run everything
+    .venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval --only B2,T1  只跑这几题
+    .venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval --only B2,T1  run only these scenarios
 报告会存成 evals/report_agent.md，原始记录存成 evals/report_agent.json。
 The report is saved as evals/report_agent.md and the raw record as evals/report_agent.json.
 用 --only 的话存成 report_agent_only.md／.json，不会盖掉完整的报告。
@@ -100,7 +100,7 @@ from email_worker import email_to_text                           # noqa: E402
 from evals.fake_world import NOW, FakeWorld, freeze_time        # noqa: E402
 
 EVAL_DIR = Path(__file__).resolve().parent
-SCENARIO_FILE = EVAL_DIR / "agent_scenarios.json"
+SCENARIO_FILE = EVAL_DIR / "agent_questions.json"
 FALLBACK_ANSWER = sys.modules[CustomerServiceAgent.__module__].FALLBACK_ANSWER
 # tools._short 暂存成功时的开头
 # How tools._short starts when staging succeeds

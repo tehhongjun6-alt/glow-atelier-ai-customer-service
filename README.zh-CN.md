@@ -161,7 +161,7 @@ flowchart LR
 
 ## 评估
 
-### 检索评估（`evals/run_eval.py`）
+### 检索评估（`evals/run_rag.py`）
 
 只考搜索能不能找到对的资料块，不用聊天模型。
 题目分成 **dev**（可以拿来调整）和 **holdout**（不能拿来调整）两组。
@@ -175,7 +175,7 @@ flowchart LR
 
 在难题上，混合搜索把 Hit@1 从 0.84 提高到 0.92。
 
-### Agent 情境评估（`evals/agent_eval.py`）
+### Agent 情境评估（`evals/agent_run_eval.py`）
 
 真的 Agent（真的 AI + 真的知识库）像顾客一样一句一句聊，在假世界里跑
 （假数据库、假日历、假寄信、固定时间）。结果**用代码检查**，不用 AI 当评审。
@@ -250,8 +250,8 @@ Google 登录授权（只要第一次）：`.venv/Scripts/python.exe -m integrat
 
 ```bash
 .venv/Scripts/python.exe -X utf8 -m pytest                       # 离线测试
-.venv/Scripts/python.exe -X utf8 -m evals.run_eval               # 检索评估
-.venv/Scripts/python.exe -X utf8 -m evals.agent_eval             # Agent 情境评估（会花 DeepSeek 额度）
+.venv/Scripts/python.exe -X utf8 -m evals.run_rag               # 检索评估
+.venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval             # Agent 情境评估（会花 DeepSeek 额度）
 ```
 
 ---
