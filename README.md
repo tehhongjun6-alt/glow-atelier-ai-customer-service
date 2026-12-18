@@ -161,7 +161,7 @@ Each trace shows every model call and tool call as a tree, with the tool argumen
 
 ## Evaluation
 
-### Retrieval (`evals/run_eval.py`)
+### Retrieval (`evals/run_rag.py`)
 
 Scores only how well search finds the right chunk — no chat model involved.
 Questions are split into **dev** (may be tuned against) and **holdout** (never tuned against).
@@ -175,7 +175,7 @@ Questions are split into **dev** (may be tuned against) and **holdout** (never t
 
 On hard questions, hybrid search lifts Hit@1 from 0.84 to 0.92.
 
-### Agent scenarios (`evals/agent_eval.py`)
+### Agent scenarios (`evals/agent_run_eval.py`)
 
 The real agent (real AI + real knowledge base) chats turn by turn like a customer, inside a fake world
 (fake database, calendar and email, fixed clock). Results are checked **by code**, not by an AI judge.
@@ -250,8 +250,8 @@ Google sign-in (first time only): `.venv/Scripts/python.exe -m integrations.goog
 
 ```bash
 .venv/Scripts/python.exe -X utf8 -m pytest                       # offline tests
-.venv/Scripts/python.exe -X utf8 -m evals.run_eval               # retrieval eval
-.venv/Scripts/python.exe -X utf8 -m evals.agent_eval             # agent scenarios (uses DeepSeek credit)
+.venv/Scripts/python.exe -X utf8 -m evals.run_rag               # retrieval eval
+.venv/Scripts/python.exe -X utf8 -m evals.agent_run_eval             # agent scenarios (uses DeepSeek credit)
 ```
 
 ---

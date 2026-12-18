@@ -34,21 +34,21 @@ Two search methods are compared:
 
 题库（evals 文件夹里）：
 Question sets (in the evals folder):
-    questions.json        基础题 30 题
-    questions.json        30 basic questions
-    questions_hard.json   难题 30 题（有难度、need_all）
-    questions_hard.json   30 hard questions (with difficulty, need_all)
+    rag_questions.json        基础题 30 题
+    rag_questions.json        30 basic questions
+    rag_questions_hard.json   难题 30 题（有难度、need_all）
+    rag_questions_hard.json   30 hard questions (with difficulty, need_all)
     每题的 split：dev = 可以看结果来调整；holdout = 最后验证用，不能看了结果再改系统
     Each question's split: dev = may be tuned against; holdout = final check only, never tune the system to it
 
 用法（在项目文件夹里）：
 Usage (in the project folder):
-    python -m evals.run_eval                                   考基础题
-    python -m evals.run_eval                                   run the basic set
-    python -m evals.run_eval --questions questions_hard.json   考难题
-    python -m evals.run_eval --questions questions_hard.json   run the hard set
-报告会存成 evals/report_基础题.md 或 evals/report_hard.md。
-The report is saved as evals/report_基础题.md or evals/report_hard.md.
+    python -m evals.run_rag                                   考基础题
+    python -m evals.run_rag                                   run the basic set
+    python -m evals.run_rag --questions rag_questions_hard.json   考难题
+    python -m evals.run_rag --questions rag_questions_hard.json   run the hard set
+报告会存成 evals/report_rag_基础题.md 或 evals/report_rag_hard.md。
+The report is saved as evals/report_rag_基础题.md or evals/report_rag_hard.md.
 
 不花聊天模型的额度：只用 Gemini embedding（每题 1 次）+ Supabase 查询，只读不写。
 Uses no chat model budget: only Gemini embeddings (one per question) + Supabase queries, read-only.
@@ -197,7 +197,7 @@ def build_report(results, questions_name):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--questions", default="questions.json", help="题库文件（放在 evals 文件夹里）")
+    parser.add_argument("--questions", default="rag_questions.json", help="题库文件（放在 evals 文件夹里）")
     args = parser.parse_args()
 
     questions = json.loads((EVAL_DIR / args.questions).read_text(encoding="utf-8"))["questions"]
@@ -206,8 +206,8 @@ def main():
     results = take_exam(questions)
 
     report = build_report(results, args.questions)
-    name = "基础题" if args.questions == "questions.json" else Path(args.questions).stem.removeprefix("questions_")
-    report_file = EVAL_DIR / f"report_{name}.md"
+    name = "基础题" if args.questions == "rag_questions.json" else Path(args.questions).stem.removeprefix("rag_questions_")
+    report_file = EVAL_DIR / f"report_rag_{name}.md"
     report_file.write_text(report, encoding="utf-8")
     print("\n" + report)
     print(f"报告已存到 {report_file}")
